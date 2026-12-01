@@ -39,24 +39,22 @@ In [R/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree
 
 _**R Objects**_	are italized and bolded
 
-| Input  | Analysis / Transformation  | Output |
-| :------------ |:---------------| :---------------|
-|bee_wings2.TPS | Generalized Procrustes Analysis (GPA) | tpsGPA.csv |
-|tpsGPA.csv + bee_metadata4.csv | Merge landmark data with metadata | LM_Data.csv |
-|ITD_covariates2.csv |Merge landmark data with ITD data | subset_LM.csv |
-|subset_LM.csv | Multivariate Analysis Of Variance (MANOVA) | _**fitm_genus**_ |
-|subset_LM.csv | Discriminant Analysis of Principal Components (DAPC) | _**dapc_2**_ |
-|subset_LM.csv | Canonical Variate Analysis (CVA) | _**cva.1**_ |
-|BEE_mat7gen_p8pmAa_fst.nwk | Prune phylogenetic tree | bee_tree.nex |
-|bee_tree.nwk | Calculate phylogenetic distances | phylo_distances.csv |
-|_cva.1$groupmeans_ | Calculate phylogenetic signal (Blomberg's K)  | **physig_LMs_K**  |
-|_cva.1$groupmeans_ | Calculate phylogenetic signal effect size (Z) | **physig_LMs** |
-|_cva.1[["Dist"]][["GroupdistMaha"]]_ | Neighbor-joining (NJ) Tree Reconstruction | nj_tree.nwk |
-|_cva.1[["Dist"]][["GroupdistMaha"]]_ | UPGMA (Unweighted Pair Group Method with Arithmetic mean) Tree Reconstruction | upgma_tree.nwk  |
-| bee_tree.nwk / nj_tree.nwk / upgma_tree.nwk  | Quartet Tree Similarity | _RefvsNJ_ / _RefvsUPGMA_ / _NJvsUPGMA_ |
-|_cva.1$CVscores_| Allometric Linear Regression |ITD_regession |
-|_subset_LM.csv_|Ordinary Least Squares (OLS) Regression| **fit_ols** |
-|_subset_LM.csv_|Phylogenetic Generalised Least Squares (PGLS) Regression| **fit_pgls** |
+| Input  | Analysis / Transformation  | R function | R package | Output |
+| :------------ |:---------------| :---------------| :---------------| :---------------|
+|bee_wings2.TPS | Generalized Procrustes Analysis (GPA) | _gpagen()_ | geomorph | tpsGPA.csv |
+|tpsGPA.csv + bee_metadata4.csv | Merge landmark data with metadata | | | LM_Data.csv |
+|ITD_covariates2.csv |Merge landmark data with ITD data | | | subset_LM.csv |
+|subset_LM.csv | Multivariate Analysis Of Variance (MANOVA) | _lm.rrpp()_ | RRPP | _**fitm_genus**_ |
+|subset_LM.csv | Canonical Variate Analysis (CVA) | _CVA()_ | Morpho | _**cva.1**_ |
+|BEE_mat7gen_p8pmAa_fst.nwk | Prune phylogenetic tree | _drop.tip()_ | ape | bee_tree.nex |
+|bee_tree.nwk | Calculate phylogenetic distances | _cophenetic.phylo()_ | ape | phylo_distances.csv |
+|_cva.1$groupmeans_ | Calculate phylogenetic signal (Blomberg's K)  | _physignal()_ | geomorph | **physig_LMs_K**  |
+|_cva.1$groupmeans_ | Calculate phylogenetic signal effect size (Z) | _physignal.z()_ | geomorph | **physig_LMs** |
+|_cva.1[["Dist"]][["GroupdistMaha"]]_ | Neighbor-joining (NJ) Tree Reconstruction | _nj()_ | ape |nj_tree.nwk |
+| bee_tree.nwk / nj_tree.nwk / upgma_tree.nwk  | Quartet Tree Similarity | _QuartetStatus() , SimilarityMetrics()_ | Quartet | _RefvsNJ_ , _RefvsUPGMA_ , _NJvsUPGMA_ |
+|_cva.1$CVscores_| Allometric Linear Regression | _lm()_ | stats | ITD_regession |
+|_subset_LM.csv_|Ordinary Least Squares (OLS) Regression| _procD.lm()_ | geomorph | **fit_ols** |
+|_subset_LM.csv_|Phylogenetic Generalised Least Squares (PGLS) Regression| _procD.pgls()_ | geomorph | **fit_pgls** |
 
 
 
