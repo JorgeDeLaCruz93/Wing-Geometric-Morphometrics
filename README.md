@@ -53,7 +53,7 @@ _R functions_ are italicized
 | **cva.1$groupmeans** | Calculate phylogenetic signal (Blomberg's K)  | _physignal()_ | geomorph | **physig_LMs_K**  |
 | **cva.1$groupmeans** | Calculate phylogenetic signal effect size (Z) | _physignal.z()_ | geomorph | **physig_LMs** |
 | **cva.1[["Dist"]][["GroupdistMaha"]]** | Neighbor-joining (NJ) Tree Reconstruction | _nj()_ | ape |nj_tree.nwk |
-| bee_tree.nwk / nj_tree.nwk / upgma_tree.nwk  | Quartet Tree Similarity | _QuartetStatus() , SimilarityMetrics()_ | Quartet | **RefvsNJ** , **RefvsUPGMA** , **NJvsUPGMA** |
+| bee_tree.nwk , nj_tree.nwk , upgma_tree.nwk  | Quartet Tree Similarity | _QuartetStatus() , SimilarityMetrics()_ | Quartet | **RefvsNJ** , **RefvsUPGMA** , **NJvsUPGMA** |
 | **cva.1$CVscores** | Allometric Linear Regression | _lm()_ | stats | **ITD_regession** |
 | **subset_LM.csv** |Ordinary Least Squares (OLS) Regression| _procD.lm()_ | geomorph | **fit_ols** |
 | **subset_LM.csv** |Phylogenetic Generalised Least Squares (PGLS) Regression| _procD.pgls()_ | geomorph | **fit_pgls** |
