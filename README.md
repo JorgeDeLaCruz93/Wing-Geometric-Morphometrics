@@ -15,7 +15,7 @@ Wing morphology distinguished taxa with high classification accuracy at the spec
 
 
 ## Description of data
-In [R/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree/master/R/data) 
+In [Bee_Wings_Phylo_Allo_Code/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree/master/Bee_Wings_Phylo_Allo_Code/data) 
 | File Name  | Description  | 
 | :------------ |:---------------|
 |bee_wings2.TPS | Wing venation landmark coordinates created in tpsdig2|
@@ -35,7 +35,7 @@ In [R/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree
 |taxa.csv| Taxonomy table |
 
 ## Data Processing & Analysis
-In [R/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree/master/R/data) 
+In [Bee_Wings_Phylo_Allo_Code/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree/master/Bee_Wings_Phylo_Allo_Code/data) 
 
 _**R Objects**_	are italicized and bolded
 
