@@ -37,9 +37,9 @@ In [Bee_Wings_Phylo_Allo_Code/data](https://github.com/JorgeDeLaCruz93/Wing-Geom
 ## Data Processing & Analysis
 In [Bee_Wings_Phylo_Allo_Code/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree/master/Bee_Wings_Phylo_Allo_Code/data) 
 
-_**R Objects**_	are bolded
+**R Objects**	are **bolded**
 
-_R functions_ are italicized
+_R functions_ are _italicized_
 
 | Input  | Analysis / Transformation  | R function | R package | Output |
 | :------------ |:---------------| :---------------| :---------------| :---------------|
