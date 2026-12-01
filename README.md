@@ -37,7 +37,8 @@ In [R/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree
 ## Data Processing & Analysis
 In [R/data](https://github.com/JorgeDeLaCruz93/Wing-Geometric-Morphometrics/tree/master/R/data) 
 
-_**R Objects**_	are italized and bolded
+_**R Objects**_	are italicized and bolded
+_R functions_ are italicized
 
 | Input  | Analysis / Transformation  | R function | R package | Output |
 | :------------ |:---------------| :---------------| :---------------| :---------------|
