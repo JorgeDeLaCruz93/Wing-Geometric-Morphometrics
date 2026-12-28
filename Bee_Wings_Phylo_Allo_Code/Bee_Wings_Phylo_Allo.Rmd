@@ -691,53 +691,47 @@ ggsave("output/CVA_Family.png", plot = last_plot(), dpi = 300, width = 10, heigh
 ### Calculate Phylogenetic Signal
 Calculate phylogenetic signal (Multivariate K and Lambda) from Procrustes shape variables, using effect size estimated from likelihood.
 ```{r}
-
 LMmeans <- cva.1$groupmeans #mean landmark values per genus
 
 #Test for phylogenetic signal across all landmarks
 physig_LMs_K <- physignal(A = LMmeans, phy = ref_tree, iter = 999) #Multivariate Blomberg's K
 summary(physig_LMs_K)
 
-physig_LMs <- physignal.z(A = LMmeans, phy = ref_tree, lambda = "mean", iter = 999) #Phylogenetic signal effect size (Z)
+LMmeans2 <- LMmeans[ref_tree$tip.label, ] #reorder dataset to match tree tip label order, physignal.z() requires dataset label order to match tip order unlike physignal()
+physig_LMs <- physignal.z(A = LMmeans2, phy = ref_tree, lambda = "mean", iter = 999) #Phylogenetic signal effect size (Z)
 summary(physig_LMs)
 
 
 #Test for phylogenetic signal effect size for each individual landmark (include both x and y coordinate)
-physig_LM1 <- physignal.z(A = LMmeans[,c("LM1x", "LM1y")], phy = ref_tree, lambda = "mean") #Landmark 1
+physig_LM1 <- physignal.z(A = LMmeans2[,c("LM1x", "LM1y")], phy = ref_tree, lambda = "mean") #Landmark 1
 summary(physig_LM1)
 
-physig_LM2 <- physignal.z(A = LMmeans[,c("LM2x", "LM2y")], phy = ref_tree, lambda = "mean") #Landmark 2
+physig_LM2 <- physignal.z(A = LMmeans2[,c("LM2x", "LM2y")], phy = ref_tree, lambda = "mean") #Landmark 2
 summary(physig_LM2)
 
-physig_LM3 <- physignal.z(A = LMmeans[,c("LM3x", "LM3y")], phy = ref_tree, lambda = "mean") #Landmark 3
+physig_LM3 <- physignal.z(A = LMmeans2[,c("LM3x", "LM3y")], phy = ref_tree, lambda = "mean") #Landmark 3
 summary(physig_LM3)
 
-physig_LM4 <- physignal.z(A = LMmeans[,c("LM4x", "LM4y")], phy = ref_tree, lambda = "mean") #Landmark 4
+physig_LM4 <- physignal.z(A = LMmeans2[,c("LM4x", "LM4y")], phy = ref_tree, lambda = "mean") #Landmark 4
 summary(physig_LM4)
 
-physig_LM5 <- physignal.z(A = LMmeans[,c("LM5x", "LM5y")], phy = ref_tree, lambda = "mean") #Landmark 5
+physig_LM5 <- physignal.z(A = LMmeans2[,c("LM5x", "LM5y")], phy = ref_tree, lambda = "mean") #Landmark 5
 summary(physig_LM5)
 
-physig_LM6 <- physignal.z(A = LMmeans[,c("LM6x", "LM6y")], phy = ref_tree, lambda = "mean") #Landmark 6
+physig_LM6 <- physignal.z(A = LMmeans2[,c("LM6x", "LM6y")], phy = ref_tree, lambda = "mean") #Landmark 6
 summary(physig_LM6)
 
-physig_LM7 <- physignal.z(A = LMmeans[,c("LM7x", "LM7y")], phy = ref_tree, lambda = "mean") #Landmark 7
+physig_LM7 <- physignal.z(A = LMmeans2[,c("LM7x", "LM7y")], phy = ref_tree, lambda = "mean") #Landmark 7
 summary(physig_LM7)
 
-physig_LM8 <- physignal.z(A = LMmeans[,c("LM8x", "LM8y")], phy = ref_tree, lambda = "mean") #Landmark 8
+physig_LM8 <- physignal.z(A = LMmeans2[,c("LM8x", "LM8y")], phy = ref_tree, lambda = "mean") #Landmark 8
 summary(physig_LM8)
 
-physig_LM9 <- physignal.z(A = LMmeans[,c("LM9x", "LM9y")], phy = ref_tree, lambda = "mean") #Landmark 9
+physig_LM9 <- physignal.z(A = LMmeans2[,c("LM9x", "LM9y")], phy = ref_tree, lambda = "mean") #Landmark 9
 summary(physig_LM9)
 
-physig_LM3 <- physignal.z(A = LMmeans[,c("LM3x", "LM3y")], phy = ref_tree, lambda = "mean") #Landmark 3
-summary(physig_LM3)
-
-
-#Compare phylogenetic effect sizes between landmarks
-physig_compare <- compare.physignal.z(physig_LM1, physig_LM2, physig_LM3, physig_LM4, physig_LM5, physig_LM6, physig_LM7, physig_LM8, physig_LM9)
-summary(physig_compare)
 ```
+
 
 ### Phylogenetic Tree Reconstruction
 Estimate phylogeny from mahalanobis distance matrix produced by CVA by Neighbor-Joining
