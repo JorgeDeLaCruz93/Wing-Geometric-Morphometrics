@@ -730,6 +730,9 @@ summary(physig_LM8)
 physig_LM9 <- physignal.z(A = LMmeans2[,c("LM9x", "LM9y")], phy = ref_tree, lambda = "mean") #Landmark 9
 summary(physig_LM9)
 
+#Comparisons of phylogenetic signal effect Sizes between landmarks by pairwise two-sample Z-tests
+physig_compare <- compare.physignal.z(physig_LM1, physig_LM2, physig_LM3, physig_LM4, physig_LM5, physig_LM6, physig_LM7, physig_LM8, physig_LM9, two.tailed = TRUE)
+summary(physig_compare)
 ```
 
 
